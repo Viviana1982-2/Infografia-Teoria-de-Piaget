@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría de Piaget - Infografía Interactiva con Imágenes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sensoriomotora: #FF9AA2;
+            --preoperacional: #FFB7B2;
+            --concretas: #A5D8FF;
+            --formales: #A2D7D8;
+            --primary: #2C3E50;
+            --secondary: #3498DB;
+            --accent: #E74C3C;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7F8C8D;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .menu button {
+            background: linear-gradient(to right, var(--secondary), #2980B9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu button.active {
+            background: linear-gradient(to right, #1A5276, #154360);
+        }
+
+        .section {
+            display: none;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: #F8F9FA;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .section-header i {
+            font-size: 2em;
+            color: var(--secondary);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        /* Tarjetas para etapas */
+        .stage-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .stage-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stage-card.sensoriomotora { border-color: var(--sensoriomotora); }
+        .stage-card.preoperacional { border-color: var(--preoperacional); }
+        .stage-card.concretas { border-color: var(--concretas); }
+        .stage-card.formales { border-color: var(--formales); }
+
+        .stage-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stage-card h3 i {
+            color: inherit;
+        }
+
+        .stage-age {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .stage-image {
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .stage-content {
+            flex: 1;
+        }
+
+        /* Diagramas */
+        .diagram {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .process-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .process-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .process-box:hover {
+            transform: scale(1.05);
+        }
+
+        .process-box i {
+            font-size: 2.5em;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .process-box h3 {
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: var(--secondary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Ejemplos y tips */
+        .example, .educational-tip {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .example {
+            background: #E8F8F5;
+            border-left: 5px solid #2ECC71;
+        }
+
+        .example i {
+            color: #2ECC71;
+            margin-top: 3px;
+        }
+
+        .educational-tip {
+            background: #FDEBD0;
+            border-left: 5px solid #E67E22;
+        }
+
+        .educational-tip i {
+            color: #E67E22;
+            margin-top: 3px;
+        }
+
+        /* Diagrama de etapas */
+        .stages-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin: 30px 0;
+            height: 250px;
+            position: relative;
+        }
+
+        .stage-bar {
+            width: 20%;
+            background: linear-gradient(to top, var(--sensoriomotora), var(--preoperacional), var(--concretas), var(--formales));
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 10px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stage-bar:nth-child(1) { height: 40%; background: var(--sensoriomotora); }
+        .stage-bar:nth-child(2) { height: 60%; background: var(--preoperacional); }
+        .stage-bar:nth-child(3) { height: 80%; background: var(--concretas); }
+        .stage-bar:nth-child(4) { height: 100%; background: var(--formales); }
+
+        .stage-bar i {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stage-label {
+            position: absolute;
+            bottom: -30px;
+            width: 100%;
+            font-size: 0.9em;
+            color: var(--primary);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .process-diagram {
+                flex-direction: column;
+            }
+            .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            .menu button {
+                width: 80%;
+                margin: 5px 0;
+            }
+            .stage-card {
+                flex-direction: column;
+            }
+            .stage-image {
+                width: 100%;
+                height: auto;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Estilo para imágenes de ejemplo */
+        .example-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 10px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-brain"></i> Teoría del Desarrollo Cognitivo de Piaget</h1>
+        <p class="subtitle">Una infografía interactiva con imágenes para explorar las etapas, procesos y aplicaciones educativas</p>
+
+        <div class="menu">
+            <button onclick="showSection('teoria-psicogenetica')">
+                <i class="fas fa-book"></i> Teoría Psicogenética
+            </button>
+            <button onclick="showSection('etapas')">
+                <i class="fas fa-layer-group"></i> Etapas del Desarrollo
+            </button>
+            <button onclick="showSection('adaptacion')">
+                <i class="fas fa-sync-alt"></i> Adaptación
+            </button>
+            <button onclick="showSection('equilibracion')">
+                <i class="fas fa-balance-scale"></i> Equilibración
+            </button>
+            <button onclick="showSection('pensamiento-infantil')">
+                <i class="fas fa-child"></i> Pensamiento Infantil
+            </button>
+            <button onclick="showSection('aplicaciones')">
+                <i class="fas fa-graduation-cap"></i> Aplicaciones Educativas
+            </button>
+        </div>
+
+        <!-- Sección: Teoría Psicogenética -->
+        <div id="teoria-psicogenetica" class="section active">
+            <div class="section-header">
+                <i class="fas fa-lightbulb" style="color: #F39C12;"></i>
+                <h2>Concepto de Teoría Psicogenética</h2>
+            </div>
+            <div style="text-align: center;">
+                <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño explorando el mundo" class="example-image">
+                <p style="font-size: 0.9em; color: #7F8C8D; margin-top: 5px;">Niño explorando su entorno (Fuente: Unsplash)</p>
+            </div>
+            <p>
+                La teoría psicogenética de <strong>Jean Piaget</strong> explica cómo se desarrolla la inteligencia en los niños a través de <strong>etapas universales y secuenciales</strong>, influidas por:
+            </p>
+            <div class="diagram">
+                <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                    <div style="text-align: center; padding: 15px;">
+                        <i class="fas fa-dna" style="font-size: 2.5em; color: #E74C3C;"></i>
+                        <p><strong>Maduración biológica</strong></p>
+                    </div>
+                    <div style="text-align: center; padding: 15px;">
+                        <i class="fas fa-globe-americas" style="font-size: 2.5em; color: #3498DB;"></i>
+                        <p><strong>Experiencia con el entorno</strong></p>
+                    </div>
+                    <div style="text-align: center; padding: 15px;">
+                        <i class="fas fa-balance-scale" style="font-size: 2.5em; color: #2ECC71;"></i>
+                        <p><strong>Equilibración</strong></p>
+                    </div>
+                </div>
+            </div>
+            <p>
+                Piaget propone que la inteligencia es un <strong>proceso de adaptación</strong> al ambiente, donde el sujeto <strong>construye activamente su conocimiento</strong> a través de la interacción.
+            </p>
+            <div class="example">
+                <i class="fas fa-exclamation-circle"></i>
+                <span><strong>Ejemplo:</strong> Un niño aprende que un objeto existe aunque no lo vea (permanencia del objeto) mediante la exploración y la repetición de acciones.</span>
+            </div>
+        </div>
+
+        <!-- Sección: Etapas del Desarrollo -->
+        <div id="etapas" class="section">
+            <div class="section-header">
+                <i class="fas fa-steps" style="color: #9B59B6;"></i>
+                <h2>Etapas del Desarrollo Cognitivo</h2>
+            </div>
+            <p>Piaget divide el desarrollo en <strong>4 etapas</strong>, cada una con características y logros específicos:</p>
+
+            <!-- Diagrama visual de etapas -->
+            <div class="stages-diagram">
+                <div class="stage-bar">
+                    <i class="fas fa-baby"></i>
+                    <div>Sensoriomotora</div>
+                    <div class="stage-label">0–2 años</div>
+                </div>
+                <div class="stage-bar">
+                    <i class="fas fa-child"></i>
+                    <div>Preoperacional</div>
+                    <div class="stage-label">2–7 años</div>
+                </div>
+                <div class="stage-bar">
+                    <i class="fas fa-user-graduate"></i>
+                    <div>Operaciones Concretas</div>
+                    <div class="stage-label">7–11 años</div>
+                </div>
+                <div class="stage-bar">
+                    <i class="fas fa-user-tie"></i>
+                    <div>Operaciones Formales</div>
+                    <div class="stage-label">12+ años</div>
+                </div>
+            </div>
+
+            <!-- Tarjetas detalladas con imágenes -->
+            <div class="stage-card sensoriomotora">
+                <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Bebé en etapa sensoriomotora" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-baby"></i> Sensoriomotora</h3>
+                    <div class="stage-age">0–2 años</div>
+                    <p><strong>Características:</strong> El bebé explora el mundo a través de los sentidos y acciones físicas (chupar, agarrar, mirar).</p>
+                    <p><strong>Logro clave:</strong> <strong>Permanencia del objeto</strong> (sabe que los objetos existen aunque no los vea).</p>
+                    <div class="example">
+                        <i class="fas fa-eye-slash"></i>
+                        <span><strong>Ejemplo:</strong> Si escondes un juguete bajo una manta, el bebé lo buscará (a partir de los 8–12 meses).</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card preoperacional">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño en etapa preoperacional" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-child"></i> Preoperacional</h3>
+                    <div class="stage-age">2–7 años</div>
+                    <p><strong>Características:</strong> Pensamiento <strong>egocéntrico</strong> y <strong>simbólico</strong> (usa lenguaje, juego simbólico).</p>
+                    <p><strong>Limitaciones:</strong> No entiende la conservación, el animismo y la irreversibilidad.</p>
+                    <div class="example">
+                        <i class="fas fa-sun"></i>
+                        <span><strong>Ejemplo:</strong> Cree que el sol lo sigue cuando camina (<strong>animismo</strong>).</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card concretas">
+                <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño en etapa de operaciones concretas" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-graduate"></i> Operaciones Concretas</h3>
+                    <div class="stage-age">7–11 años</div>
+                    <p><strong>Características:</strong> Pensamiento <strong>lógico</strong>, pero solo con objetos concretos.</p>
+                    <p><strong>Logros:</strong> Conservación (cantidad, volumen), clasificación, seriación.</p>
+                    <div class="example">
+                        <i class="fas fa-glass-water"></i>
+                        <span><strong>Ejemplo:</strong> Entiende que un vaso alto y delgado puede contener la misma cantidad de agua que un vaso bajo y ancho.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card formales">
+                <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Adolescente en etapa de operaciones formales" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-tie"></i> Operaciones Formales</h3>
+                    <div class="stage-age">12+ años</div>
+                    <p><strong>Características:</strong> Pensamiento <strong>abstracto</strong> y <strong>hipotético-deductivo</strong>.</p>
+                    <p><strong>Logros:</strong> Razonamiento científico, capacidad de pensar en posibilidades y teorías.</p>
+                    <div class="example">
+                        <i class="fas fa-flask"></i>
+                        <span><strong>Ejemplo:</strong> Puede debatir sobre temas como la justicia o la ética.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Adaptación -->
+        <div id="adaptacion" class="section">
+            <div class="section-header">
+                <i class="fas fa-sync-alt" style="color: #E67E22;"></i>
+                <h2>Procesos de Adaptación</h2>
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño aprendiendo y adaptándose" class="example-image">
+                <p style="font-size: 0.9em; color: #7F8C8D; margin-top: 5px;">Niño en proceso de adaptación (Fuente: Unsplash)</p>
+            </div>
+            <p>La adaptación es el proceso mediante el cual el niño <strong>construye su conocimiento</strong> a través de la interacción con el entorno. Incluye dos mecanismos principales:</p>
+
+            <div class="process-diagram">
+                <div class="process-box">
+                    <i class="fas fa-download"></i>
+                    <h3>Asimilación</h3>
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                         alt="Asimilación: niño incorporando conocimiento" class="example-image" style="width: 150px; height: 100px; object-fit: cover;">
+                    <p>Incorpora nueva información a sus esquemas existentes.</p>
+                    <div class="example">
+                        <i class="fas fa-dog"></i>
+                        <span><strong>Ejemplo:</strong> Un niño que solo conoce perros pequeños ve un perro grande y lo llamará "perro".</span>
+                    </div>
+                </div>
+                <div class="arrow">↔</div>
+                <div class="process-box">
+                    <i class="fas fa-cog"></i>
+                    <h3>Acomodación</h3>
+                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                         alt="Acomodación: niño ajustando su conocimiento" class="example-image" style="width: 150px; height: 100px; object-fit: cover;">
+                    <p>Modifica sus esquemas para adaptarse a nueva información.</p>
+                    <div class="example">
+                        <i class="fas fa-dog" style="font-size: 1.5em;"></i>
+                        <span><strong>Ejemplo:</strong> Aprende que el perro grande es un "gran danés" y ajusta su esquema de "perro".</span>
+                    </div>
+                </div>
+            </div>
+            <p>
+                <strong>Relación:</strong> La asimilación y la acomodación son <strong>complementarias</strong>. La primera permite incorporar lo nuevo, y la segunda, ajustar lo existente.
+            </p>
+            <div class="diagram">
+                <svg width="100%" height="150" viewBox="0 0 600 150">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2ecc71;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 50 100 Q 300 50 550 100" stroke="url(#grad1)" stroke-width="3" fill="none" />
+                    <text x="50" y="120" font-family="Arial" font-size="14" fill="#3498db">Asimilación</text>
+                    <text x="550" y="120" font-family="Arial" font-size="14" fill="#2ecc71">Acomodación</text>
+                    <text x="300" y="80" font-family="Arial" font-size="16" fill="#E74C3C" text-anchor="middle">Adaptación</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Sección: Equilibración -->
+        <div id="equilibracion" class="section">
+            <div class="section-header">
+                <i class="fas fa-balance-scale" style="color: #27AE60;"></i>
+                <h2>Equilibración</h2>
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Equilibrio cognitivo" class="example-image">
+                <p style="font-size: 0.9em; color: #7F8C8D; margin-top: 5px;">Niño en proceso de equilibración (Fuente: Unsplash)</p>
+            </div>
+            <p>
+                La equilibración es el <strong>mecanismo central</strong> de la teoría de Piaget. Busca el <strong>equilibrio</strong> entre la asimilación y la acomodación para lograr un desarrollo cognitivo óptimo.
+            </p>
+            <div class="diagram">
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="text-align: center; padding: 15px; background: #E8F8F5; border-radius: 10px; width: 200px;">
+                        <i class="fas fa-check-circle" style="font-size: 2.5em; color: #2ECC71;"></i>
+                        <h4>Equilibrio</h4>
+                        <p>Los esquemas explican adecuadamente la realidad.</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #FDEBD0; border-radius: 10px; width: 200px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2.5em; color: #E67E22;"></i>
+                        <h4>Desequilibrio</h4>
+                        <p>Surge un conflicto cognitivo.</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #E8F4FC; border-radius: 10px; width: 200px;">
+                        <i class="fas fa-redo" style="font-size: 2.5em; color: #3498DB;"></i>
+                        <h4>Reequilibración</h4>
+                        <p>El niño ajusta sus esquemas para resolver el conflicto.</p>
+                    </div>
+                </div>
+            </div>
+            <p>
+                <strong>Importancia:</strong> La equilibración es el <strong>motor del desarrollo cognitivo</strong>, ya que impulsa al niño a buscar nuevas formas de entender el mundo.
+            </p>
+            <div class="example">
+                <i class="fas fa-flask"></i>
+                <span><strong>Ejemplo:</strong> Un niño ve que un trozo de plastilina alargado "tiene más" que uno redondo. Al compararlos, descubre que la cantidad es la misma (<strong>conservación de la masa</strong>).</span>
+            </div>
+        </div>
+
+        <!-- Sección: Pensamiento Infantil -->
+        <div id="pensamiento-infantil" class="section">
+            <div class="section-header">
+                <i class="fas fa-thought" style="color: #9B59B6;"></i>
+                <h2>Características del Pensamiento Infantil por Etapa</h2>
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Pensamiento infantil" class="example-image">
+                <p style="font-size: 0.9em; color: #7F8C8D; margin-top: 5px;">Niños en diferentes etapas de pensamiento (Fuente: Unsplash)</p>
+            </div>
+
+            <div class="stage-card sensoriomotora">
+                <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Bebé en etapa sensoriomotora" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-baby"></i> Sensoriomotora (0–2 años)</h3>
+                    <ul>
+                        <li><strong>Egocentrismo sensoriomotor:</strong> No distingue entre su cuerpo y el mundo.</li>
+                        <li><strong>Ausencia de lenguaje:</strong> Comunicación a través de gestos y sonidos.</li>
+                        <li><strong>Permanencia del objeto:</strong> Aprende que los objetos existen aunque no los vea.</li>
+                    </ul>
+                    <div class="example">
+                        <i class="fas fa-hand-paper"></i>
+                        <span><strong>Ejemplo:</strong> Si un juguete cae de su vista, el bebé pequeño cree que "desapareció".</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card preoperacional">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño en etapa preoperacional" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-child"></i> Preoperacional (2–7 años)</h3>
+                    <ul>
+                        <li><strong>Egocentrismo:</strong> Cree que todos ven el mundo como él (ej.: se tapa los ojos y piensa que los demás no lo ven).</li>
+                        <li><strong>Animismo:</strong> Atribuye intenciones a objetos (ej.: "el sol me sigue").</li>
+                        <li><strong>Pensamiento irreversible:</strong> No puede invertir mentalmente acciones.</li>
+                        <li><strong>Centración:</strong> Se enfoca en un solo aspecto de la situación (ej.: en el vaso alto, ignora el ancho).</li>
+                    </ul>
+                    <div class="example">
+                        <i class="fas fa-theater-masks"></i>
+                        <span><strong>Ejemplo:</strong> En el juego simbólico, un palo se convierte en una "espada" o una caja en un "coche".</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card concretas">
+                <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Niño en etapa de operaciones concretas" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-graduate"></i> Operaciones Concretas (7–11 años)</h3>
+                    <ul>
+                        <li><strong>Pensamiento lógico:</strong> Resuelve problemas con objetos concretos.</li>
+                        <li><strong>Conservación:</strong> Entiende que la cantidad no cambia aunque la forma sí.</li>
+                        <li><strong>Clasificación:</strong> Agrupa objetos por categorías (ej.: colores, formas).</li>
+                        <li><strong>Seriación:</strong> Ordena objetos por tamaño, peso, etc.</li>
+                    </ul>
+                    <div class="example">
+                        <i class="fas fa-sort-amount-up"></i>
+                        <span><strong>Ejemplo:</strong> Puede ordenar palos de menor a mayor longitud.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card formales">
+                <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Adolescente en etapa de operaciones formales" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-tie"></i> Operaciones Formales (12+ años)</h3>
+                    <ul>
+                        <li><strong>Pensamiento abstracto:</strong> Razona sobre ideas, no solo objetos.</li>
+                        <li><strong>Hipótesis:</strong> Plantea y prueba teorías (ej.: "¿Qué pasaría si...?").</li>
+                        <li><strong>Razonamiento científico:</strong> Capacidad de pensar en posibilidades y consecuencias.</li>
+                    </ul>
+                    <div class="example">
+                        <i class="fas fa-microscope"></i>
+                        <span><strong>Ejemplo:</strong> Puede discutir sobre temas abstractos como la democracia o el cambio climático.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Aplicaciones Educativas -->
+        <div id="aplicaciones" class="section">
+            <div class="section-header">
+                <i class="fas fa-chalkboard-teacher" style="color: #E74C3C;"></i>
+                <h2>Aplicaciones Educativas</h2>
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80"
+                     alt="Aplicaciones educativas" class="example-image">
+                <p style="font-size: 0.9em; color: #7F8C8D; margin-top: 5px;">Actividades educativas por etapa (Fuente: Unsplash)</p>
+            </div>
+            <p>La teoría de Piaget tiene <strong>implicaciones prácticas</strong> para la enseñanza en cada etapa:</p>
+
+            <div class="stage-card sensoriomotora">
+                <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Juegos sensoriales para bebés" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-baby"></i> Sensoriomotora (0–2 años)</h3>
+                    <div class="educational-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>
+                            <strong>Estrategias:</strong>
+                            <ul>
+                                <li><strong>Juegos sensoriales:</strong> Usar objetos con texturas, sonidos y colores.</li>
+                                <li><strong>Interacción física:</strong> Permitir que el bebé explore su entorno de forma segura.</li>
+                                <li><strong>Repetición:</strong> Actividades que refuercen la permanencia del objeto (ej.: esconder y encontrar juguetes).</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="example">
+                        <i class="fas fa-toys"></i>
+                        <span><strong>Ejemplo:</strong> Cajas de texturas, sonajeros o juguetes con luces.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card preoperacional">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Juego simbólico para niños preoperacionales" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-child"></i> Preoperacional (2–7 años)</h3>
+                    <div class="educational-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>
+                            <strong>Estrategias:</strong>
+                            <ul>
+                                <li><strong>Juego simbólico:</strong> Fomentar el uso de muñecos, disfraces o cuentos.</li>
+                                <li><strong>Lenguaje:</strong> Leer cuentos y promover la narración de historias.</li>
+                                <li><strong>Evitar abstracciones:</strong> Enseñar con ejemplos concretos (ej.: usar bloques para enseñar números).</li>
+                                <li><strong>Corregir el egocentrismo:</strong> Actividades en grupo para que vea otras perspectivas.</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="example">
+                        <i class="fas fa-book-reader"></i>
+                        <span><strong>Ejemplo:</strong> Representar un cuento con títeres o dibujos.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card concretas">
+                <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Experimentos para operaciones concretas" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-graduate"></i> Operaciones Concretas (7–11 años)</h3>
+                    <div class="educational-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>
+                            <strong>Estrategias:</strong>
+                            <ul>
+                                <li><strong>Actividades prácticas:</strong> Experimentos simples (ej.: medir líquidos para enseñar conservación).</li>
+                                <li><strong>Trabajo en grupo:</strong> Promover la discusión para superar el egocentrismo.</li>
+                                <li><strong>Clasificación y seriación:</strong> Juegos con tarjetas, bloques o números.</li>
+                                <li><strong>Enseñanza de matemáticas:</strong> Usar materiales concretos (ej.: regletas, ábacos).</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="example">
+                        <i class="fas fa-flask"></i>
+                        <span><strong>Ejemplo:</strong> Experimento con vasos de agua de diferentes formas para enseñar conservación.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card formales">
+                <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                     alt="Debates para operaciones formales" class="stage-image">
+                <div class="stage-content">
+                    <h3><i class="fas fa-user-tie"></i> Operaciones Formales (12+ años)</h3>
+                    <div class="educational-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>
+                            <strong>Estrategias:</strong>
+                            <ul>
+                                <li><strong>Debates y proyectos:</strong> Plantear problemas abiertos (ej.: "¿Cómo mejorar el medio ambiente?").</li>
+                                <li><strong>Enseñanza de lógica:</strong> Introducir conceptos de álgebra, filosofía o ciencia.</li>
+                                <li><strong>Pensamiento crítico:</strong> Analizar casos, resolver enigmas o crear hipótesis.</li>
+                                <li><strong>Tecnología:</strong> Usar simulaciones o software educativo para explorar conceptos abstractos.</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="example">
+                        <i class="fas fa-laptop-code"></i>
+                        <span><strong>Ejemplo:</strong> Usar simuladores de física o química para experimentar con variables.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar la sección seleccionada y ocultar las demás
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            const buttons = document.querySelectorAll('.menu button');
+
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Mostrar la primera sección por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('teoria-psicogenetica');
+        });
+    </script>
+</body>
+</html>
